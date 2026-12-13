@@ -14,7 +14,7 @@ done: false
 
 let nextId = 2;
 
-// 1. GET all todos (with filtering)
+
 router.get("/", (req, res) => {
 const { done } = req.query;
 
@@ -29,7 +29,7 @@ if (done === "false") {
 res.json(todos);
 });
 
-// 2. GET one todo
+
 router.get("/:id", (req, res) => {
 const id = Number(req.params.id);
 
@@ -44,7 +44,7 @@ if (!todo) {
 res.json(todo);
 });
 
-// 3. POST - Create a todo
+
 router.post("/", (req, res) => {
 const { title } = req.body;
 
@@ -71,7 +71,7 @@ todos.push(newTodo);
 res.status(201).json(newTodo);
 });
 
-// 4. PATCH - Update a todo
+
 router.patch("/:id", (req, res) => {
 const id = Number(req.params.id);
 
@@ -108,7 +108,7 @@ if ("done" in req.body) {
 res.json(todo);
 });
 
-// 5. DELETE - Delete a todo
+
 router.delete("/:id", requireKey, (req, res) => {
 const id = Number(req.params.id);
 
